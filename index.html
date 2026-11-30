@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- Pengaturan dasar: jenis huruf dan ukuran layar HP -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kau Siapa di Kampung Durian Runtuh?</title>
+
+  <!-- Ikon kecil di tab browser: gambar durian (durian.png) -->
+  <link rel="icon" type="image/png" href="durian.png">
+
+  <!-- Font dari Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Fredoka:wght@400;600&family=Nunito:wght@600&display=swap" rel="stylesheet">
+
+  <!-- Tampilan halaman -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- GAMBAR DURIAN (menggantikan emoji melon).
+       Ditulis SEKALI di sini, lalu dipakai di banyak tempat lewat:
+       <svg class="ikon-durian"><use href="#ikon-durian"></use></svg>
+       Tidak butuh file tambahan, jadi pasti tampil. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ikon-durian" viewBox="0 0 100 100"><image href="durian.png" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet"/></symbol>
+  </svg>
+
+  <!-- Hiasan latar belakang -->
+  <div class="dekorasi-awan awan-1" aria-hidden="true"></div>
+  <div class="dekorasi-awan awan-2" aria-hidden="true"></div>
+  <div class="dekorasi-emoji emoji-1" aria-hidden="true"><svg class="ikon-durian" aria-hidden="true" focusable="false"><use href="#ikon-durian"></use></svg></div>
+  <div id="dekor-langit" class="dekorasi-emoji emoji-2" aria-hidden="true">🌅</div>
+  <div class="bintang-malam" aria-hidden="true"></div>
+
+  <!-- Logo di pojok kanan atas (gambarnya diisi dari gambar.js) -->
+  <img alt="Logo Kampung Durian Runtuh" class="logo">
+
+  <!-- Tombol musik di pojok kiri atas -->
+  <button type="button" id="tombol-musik" class="tombol-musik" aria-label="Musik latar" aria-pressed="false">🔇</button>
+  <p id="pesan-musik" class="pesan-musik sembunyi" role="status"></p>
+
+  <main class="wadah-utama">
+    <!-- LAYAR 1: AWAL (judul dan teks diisi oleh script.js) -->
+    <section id="layar-awal" class="kartu">
+      <span id="durian-besar" class="ikon-awal" aria-hidden="true"><svg class="ikon-durian" aria-hidden="true" focusable="false"><use href="#ikon-durian"></use></svg></span>
+      <p id="gelembung-durian" class="gelembung-durian sembunyi" aria-hidden="true"></p>
+      <h1 id="judul-utama" class="judul-kartun"></h1>
+      <p id="teks-sambutan" class="sambutan"></p>
+      <label for="isi-nama" class="label-nama">Nama kau siapa? (boleh kosong)</label>
+      <input id="isi-nama" class="isi-nama" type="text" maxlength="15" autocomplete="off" placeholder="Taip nama sini...">
+      <button type="button" id="tombol-mulai" class="tombol tombol-mulai">Mulai! 🚀</button>
+      <p class="petunjuk-musik">🎶 Ketuk mana-mana, backsound Goyang Upin Ipin terus bunyi!</p>
+      <button type="button" id="tombol-galeri" class="tombol tombol-putih">Kenalan 11 karakter 📖</button>
+    </section>
+
+    <!-- LAYAR 2: PERTANYAAN -->
+    <section id="layar-pertanyaan" class="sembunyi">
+      <div class="wadah-progres">
+        <span id="teks-progres" class="teks-progres"></span>
+        <!-- Durian menggelinding dari kiri ke bendera. Posisinya diatur script.js (--p) -->
+        <div id="jalur-durian" class="jalur-durian" role="progressbar" aria-label="Kemajuan kuis" aria-valuemin="1" aria-valuenow="1" aria-valuemax="11">
+          <span class="durian-gelinding" aria-hidden="true"><span id="putaran-durian" class="putaran-durian"><svg class="ikon-durian" aria-hidden="true" focusable="false"><use href="#ikon-durian"></use></svg></span></span>
+          <span class="garis-finis" aria-hidden="true">🏁</span>
+        </div>
+      </div>
+
+      <div id="wadah-soal-animasi">
+        <div class="kartu kartu-pertanyaan">
+          <h2 id="teks-pertanyaan" class="teks-pertanyaan" tabindex="-1"></h2>
+        </div>
+        <div id="daftar-jawaban" class="daftar-jawaban"></div>
+      </div>
+    </section>
+
+    <!-- LAYAR 3: HASIL -->
+    <!-- LAYAR 3a: MENGIRA (cuma lawak sebelum hasil keluar) -->
+    <section id="layar-kira" class="kartu kartu-kira sembunyi" aria-live="polite">
+      <div class="durian-kira" aria-hidden="true"><svg class="ikon-durian"><use href="#ikon-durian"></use></svg></div>
+      <h2 class="judul-kira">Tunggu sekejap ya...</h2>
+      <p id="teks-kira" class="teks-kira">Menimbang durian satu-satu... ⚖️</p>
+      <div class="titik-kira" aria-hidden="true"><span></span><span></span><span></span></div>
+    </section>
+
+    <!-- LAYAR 3: HASIL LENGKAP (semua isi bab diisi oleh app.js dari analisis.js) -->
+    <section id="layar-hasil" class="kartu kartu-hasil sembunyi">
+      <p class="stiker-sijil">📜 SIJIL RASMI WARGA KAMPUNG <span id="no-sijil"></span></p>
+      <div id="area-gambar-karakter" class="area-gambar-karakter"></div>
+      <h2 id="judul-hasil" class="judul-hasil" tabindex="-1"></h2>
+      <p id="julukan-hasil" class="julukan-hasil"></p>
+      <p id="tipe-hasil" class="tipe-hasil"></p>
+      <p id="motto-hasil" class="motto-hasil"></p>
+      <p id="deskripsi-hasil" class="deskripsi-hasil"></p>
+
+      <!-- Lompat cepat ke bab -->
+      <nav class="lompat-bab" aria-label="Isi hasil">
+        <a href="#bab-kenapa">🔍 Kenapa?</a>
+        <a href="#bab-sifat">📊 Sifat</a>
+        <a href="#bab-bagus">🌟 Kelebihan</a>
+        <a href="#bab-lemah">🙈 Kelemahan</a>
+        <a href="#bab-kampung">🏡 Di kampung</a>
+        <a href="#bab-kawan">🤝 Kawan</a>
+        <a href="#bab-nasihat">💡 Nasihat</a>
+      </nav>
+
+      <section class="bab" id="bab-kenapa">
+        <h3><span class="nomor">1</span> Kenapa kau dapat ini?</h3>
+        <p class="sub-bab">Siasatan rasmi Tok Dalang (sambil minum kopi) 🕵️</p>
+        <p id="mengapa-teks" class="isi-teks"></p>
+        <p id="bukti-ringkas" class="bukti-ringkas"></p>
+        <ul id="daftar-bukti" class="daftar-bukti"></ul>
+      </section>
+
+      <section class="bab" id="bab-sifat">
+        <h3><span class="nomor">2</span> Sifat-sifat kau</h3>
+        <p class="sub-bab">Ukuran tak rasmi, dikira guna jari kaki 🦶</p>
+        <div id="daftar-ukuran" class="daftar-ukuran"></div>
+      </section>
+
+      <section class="bab" id="bab-bagus">
+        <h3><span class="nomor">3</span> Kenapa kau bagus?</h3>
+        <p class="sub-bab">Bahan untuk bangga, silakan tepuk dada 🥁</p>
+        <div id="daftar-bagus" class="daftar-kad"></div>
+      </section>
+
+      <section class="bab" id="bab-lemah">
+        <h3><span class="nomor">4</span> Sisi yang perlu digosok</h3>
+        <p class="sub-bab">Tak perlu malu, durian pun ada duri 🌵</p>
+        <div id="daftar-lemah" class="daftar-kad"></div>
+      </section>
+
+      <section class="bab" id="bab-kampung">
+        <h3><span class="nomor">5</span> Kau di kampung</h3>
+        <p class="sub-bab">Apa jadi kalau kau berada di sini? 🏡</p>
+        <div id="daftar-keadaan" class="daftar-keadaan"></div>
+        <dl class="info-karakter">
+          <div><dt>⚡ Jurus andalan</dt><dd id="info-jurus"></dd></div>
+          <div><dt>🚫 Pantang</dt><dd id="info-pantang"></dd></div>
+        </dl>
+        <h4 class="anak-judul">💼 Kerja impian kau</h4>
+        <ul id="daftar-rezeki" class="daftar-titik"></ul>
+      </section>
+
+      <section class="bab" id="bab-kawan">
+        <h3><span class="nomor">6</span> Kawan &amp; musuh dalam selimut</h3>
+        <p class="sub-bab">Siapa yang jadi geng, siapa yang jadi drama 🍿</p>
+        <div class="kotak-pasangan kotak-serasi">
+          <p class="label-pasangan">🤝 Kawan paling serasi</p>
+          <p id="serasi-nama" class="nama-pasangan"></p>
+          <p id="serasi-sebab" class="isi-teks"></p>
+        </div>
+        <div class="kotak-pasangan kotak-bukan">
+          <p class="label-pasangan">⚡ Selalu bergaduh dengan</p>
+          <p id="bukan-nama" class="nama-pasangan"></p>
+          <p id="bukan-sebab" class="isi-teks"></p>
+        </div>
+      </section>
+
+      <section class="bab" id="bab-nasihat">
+        <h3><span class="nomor">7</span> Nasihat untuk kau</h3>
+        <p class="sub-bab">Dari Opah, dengan kasih sayang (dan sepinggan nasi) 🍚</p>
+        <ol id="daftar-nasihat" class="daftar-nasihat"></ol>
+      </section>
+
+      <section class="bab" id="bab-campuran">
+        <h3><span class="nomor">8</span> Campuran kau</h3>
+        <p class="sub-bab">Tak ada orang 100% satu watak, kau pun begitu 🎨</p>
+        <div id="daftar-persen"></div>
+        <ul id="daftar-sisi" class="daftar-sisi"></ul>
+        <details class="skor-penuh">
+          <summary>Tengok skor penuh semua 11 watak 📋</summary>
+          <div id="daftar-skor-penuh"></div>
+        </details>
+      </section>
+
+      <div class="grup-tombol-hasil">
+        <button type="button" id="tombol-simpan" class="tombol tombol-simpan">Simpan Gambar 🖼️</button>
+        <button type="button" id="tombol-ulang" class="tombol tombol-ulang">Main lagi</button>
+      </div>
+    </section>
+
+    <!-- LAYAR 4: GALERI 11 KARAKTER (dibuka dari layar awal) -->
+    <section id="layar-galeri" class="sembunyi">
+      <div class="kartu kartu-galeri-judul">
+        <h2 id="judul-galeri" class="judul-galeri" tabindex="-1">Kenalan dengan Kawan-kawan 📖</h2>
+        <p>Ketuk satu kawan untuk tengok jurus, pantang, dan kawan serasinya.</p>
+      </div>
+      <div id="daftar-galeri" class="daftar-galeri"></div>
+      <button type="button" id="tombol-tutup-galeri" class="tombol tombol-ulang">⬅️ Balik</button>
+    </section>
+  </main>
+
+  <footer class="catatan-bawah">
+    Kampung Durian Runtuh
+  </footer>
+  <script src="gambar.js"></script>
+  <script src="data.js"></script>
+  <script src="analisis.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
